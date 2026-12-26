@@ -1,6 +1,6 @@
 """Writes every page of the site. Run: python src/build.py
 Add a product: put {"name","line","ko","url","field"} in src/products.json (field: characters, social or learning)."""
-import html,json,pathlib
+import hashlib,html,json,pathlib
 S=pathlib.Path(__file__).parent;R=S.parent;e=html.escape
 rd=lambda n:(S/n).read_text('utf-8')
 box=rd('mark-box.txt');m=rd('mark-inner.txt');i=m.index('<rect');j=m.index('<path',i);k=m.index('<path class="mouth"')
@@ -8,6 +8,7 @@ MARK=m[:i]+m[j:k]+'<g class="look">'+m[i:j]+m[k:]+'</g>'
 EYES='<rect class="eye" width="133" height="418"/><rect class="eye" x="274" width="133" height="418"/>'
 FACE='<svg viewBox="-42 0 490 762" aria-hidden="true"><g class="look">'+EYES+'<path class="smile" stroke-width="115" d="M17 610C118 733 288 733 390 610"/></g></svg>'
 BARS='<svg viewBox="0 0 407 700" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><path d="M0 0h140v700H0zM267 0h140v700H267z" fill="#ff5a36"/></svg>'
+V=hashlib.sha1((rd('style.css')+rd('faces.js')).encode()).hexdigest()[:8] # changes the address when the file changes, so no old copy is shown
 products=json.loads(rd('products.json'))
 FIELDS=[('characters','Characters','Meet','Someone you are glad to see.','만나면 반가운 존재.','캐릭터','We make characters for the second meeting, not only the first.','첫 만남보다, 다시 만나고 싶은 캐릭터를 만듭니다.'),
 ('social','Social','Talk','A place where the conversation goes on.','이야기가 이어지는 곳.','소셜','A reply is good. A reason to write back is better.','대답에서 끝나지 않고, 다시 말을 걸고 싶어지는 이야기를 만듭니다.'),
@@ -37,10 +38,10 @@ def page(path,title,desc,body,foot=True):
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/face.png">
+<link rel="icon" href="/face.png?v={V}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="/style.css">
-<script src="/faces.js" defer></script>
+<link rel="stylesheet" href="/style.css?v={V}">
+<script src="/faces.js?v={V}" defer></script>
 </head>
 <body>
 {side(path)}

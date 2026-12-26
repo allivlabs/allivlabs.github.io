@@ -19,7 +19,7 @@ def side(cur):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="side"><a class="home" href="/" aria-label="ALLIV home">{FACE}</a><button class="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 <div class="menu" id="menu"><nav aria-label="Main">{li}</nav><small><a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a><a href="https://github.com/allivlabs">GitHub</a></small></div></div>'''
-FOOT='''<footer><p class="ends"><a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a><a href="https://github.com/allivlabs">GitHub</a></p></footer>'''
+FOOT='''<footer><p class="ends"><a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a><a href="https://github.com/allivlabs">GitHub</a><a href="/privacy/">Privacy</a></p></footer>'''
 def items(ps):
     if not ps:return '<ul class="items"><li><div><b>The first one is on its way.</b><p class="text" lang="ko">첫 제품을 준비하고 있습니다.</p></div></li></ul>'
     return '<ul class="items">'+''.join(f'<li><a href="{e(p["url"])}"><b>{e(p["name"])}</b><p class="text">{e(p["line"])}<br><span lang="ko">{e(p["ko"])}</span></p></a></li>' for p in ps)+'</ul>'
@@ -67,6 +67,22 @@ page('about','About | ALLIV','ALLIV is ally + live. We focus on relationships.',
 <p class="big" lang="ko">ALLIV는 동반자(ally)와 삶(live)을 합친 이름입니다. 사람 곁에서 함께 살아가는 존재를 만들고, 그 사이의 관계에 집중합니다.</p></div>
 <div class="col text"><p><b>Meet, talk, grow.</b> A relationship starts when two meet, goes on while they talk, and lasts when they grow together. Characters, social and learning are those three moments.</p>
 <p lang="ko"><b>만나고, 이야기하고, 자랍니다.</b> 관계는 만나면서 시작되고, 이야기하며 이어지고, 함께 자라며 오래갑니다. 캐릭터, 소셜, 교육은 그 세 순간입니다.</p></div></section>''')
+def legal(path,title,lead,ko,rows):
+    page(path,f'{title} | ALLIV',lead,f'<section class="plain"><h1>{title}</h1><div class="col"><p class="big">{lead}</p><p class="big" lang="ko">{ko}</p></div><div class="col text">'+''.join(f'<p><b>{a}</b> {b}</p>' for a,b in rows)+'<p>Last updated: 26 December 2026.</p></div></section>')
+PERMS='<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>'
+MAIL='<a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a>'
+legal('privacy','Privacy','ALLIV Marketing is the tool we use to run our own YouTube channels.','ALLIV Marketing은 저희가 직접 운영하는 YouTube 채널을 관리하는 도구입니다.',[
+('This website.','It has no sign-up and no analytics of ours. It is hosted by GitHub, and its font comes from jsDelivr, so those services see ordinary request data such as your IP address.'),
+('What the tool reads.','With the channel owner\'s permission it uses YouTube API Services to upload and manage videos and captions, read and answer comments, and read channel statistics, including revenue reports.'),
+('How we use it.','Only to run and improve those channels. We do not sell this data or use it for advertising profiles.'),
+('Where it is kept.','On our own computers. Sign-in tokens are stored encrypted. We may send text or numbers, such as view counts, to AI services that help us plan and write.'),
+('Google rules.','Our use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The <a href="https://policies.google.com/privacy">Google Privacy Policy</a> also applies.'),
+('Stop or delete.',f'A channel owner can remove access at {PERMS}. Write to {MAIL} and we will delete the stored data.')])
+legal('terms','Terms','ALLIV Marketing is for the people who run our channels. It is not offered to the public.','ALLIV Marketing은 저희 채널을 운영하는 사람만 쓰는 도구이며, 일반에 제공하지 않습니다.',[
+('YouTube.','Anyone who connects a channel also agrees to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.'),
+('Your channel.',f'Connect only a channel you own or manage. You can disconnect it at any time at {PERMS}.'),
+('No guarantee.','The tool is provided as it is and may change or stop.'),
+('Contact.',MAIL)])
 page('404','Not found | ALLIV','This page is not here.','<section class="plain"><h1>Not here</h1><div class="col"><p class="big">This page does not exist.<br><span lang="ko">없는 페이지입니다.</span></p><a class="go" href="/">Go home</a></div></section>',False)
 (R/'style.css').write_text(rd('style.css'),'utf-8',newline='\n');(R/'faces.js').write_text(rd('faces.js'),'utf-8',newline='\n')
 (R/'logo.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" fill="#2a0f0a">{m}</svg>\n','utf-8',newline='\n')

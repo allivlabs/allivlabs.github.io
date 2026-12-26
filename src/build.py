@@ -87,3 +87,9 @@ page('404','Not found | ALLIV','This page is not here.','<section class="plain">
 (R/'style.css').write_text(rd('style.css'),'utf-8',newline='\n');(R/'faces.js').write_text(rd('faces.js'),'utf-8',newline='\n')
 (R/'logo.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" fill="#2a0f0a">{m}</svg>\n','utf-8',newline='\n')
 (S/'banner-built.html').write_text(rd('banner.html').replace('@BOX@',box).replace('@MARK@',MARK),'utf-8')
+# Sign-in return pages of the channel tool. They forward the result to the program on the visitor's own computer.
+import base64
+script=rd('connect.js')
+relay=rd('connect.html').replace('{HASH}','sha256-'+base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()).replace('{SCRIPT}',script)
+for n in ('','facebook','instagram','linkedin','threads'):
+    f=R/'connect'/n/'index.html';f.parent.mkdir(parents=True,exist_ok=True);f.write_text(relay,'utf-8',newline='\n')

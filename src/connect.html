@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALLIV Connect</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '{HASH}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>body{max-width:30rem;margin:18vh auto;padding:0 1.5rem;font:1rem/1.6 system-ui,sans-serif;color:#1b1b1b;background:#fff}h1{font-size:1.3rem}button,a.go{display:inline-block;margin:.5rem .5rem 0 0;padding:.6rem 1rem;font:inherit;color:#fff;background:#1b1b1b;border:0;border-radius:.4rem;text-decoration:none;cursor:pointer}[hidden]{display:none!important}</style>
+</head>
+<body>
+<main>
+<h1>로그인 결과를 이 PC의 프로그램으로 보냅니다</h1>
+<p id="idle">ALLIV 채널 도구에서 SNS 계정을 연결할 때 잠깐 지나가는 페이지입니다. 이 페이지는 아무것도 저장하지 않습니다.<br><span lang="en">This page only returns a sign-in result to the ALLIV channel tool on your own computer. It stores nothing.</span></p>
+<div id="help" hidden>
+<p>화면이 넘어가지 않으면 이 PC에서 프로그램이 켜져 있는지 확인하고 다시 보내세요. 그래도 안 되면 주소를 복사해 프로그램에 붙여넣으세요.</p>
+<a class="go" id="go" href="#">다시 보내기</a><button id="copy" type="button">주소 복사</button>
+</div>
+</main>
+<script>{SCRIPT}</script>
+</body>
+</html>

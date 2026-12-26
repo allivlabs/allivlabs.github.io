@@ -1,0 +1,31 @@
+{
+  "client_id": "https://allivlabs.github.io/connect/bluesky/client-metadata.json",
+  "application_type": "web",
+  "redirect_uris": [
+    "https://allivlabs.github.io/connect/bluesky/"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "scope": "atproto transition:generic",
+  "token_endpoint_auth_method": "private_key_jwt",
+  "token_endpoint_auth_signing_alg": "ES256",
+  "dpop_bound_access_tokens": true,
+  "jwks": {
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "KOGMRNgVI5Nyz_NDYAKXZeRTD9TMHGvWmQo_bOK8anA",
+        "y": "xZzeQt_CscMxpOS8owROlNaGDVepY2kPotsG9tfFzfo",
+        "kid": "k-tD1o0C2qDAmxM1Ew_nZeXD8i",
+        "alg": "ES256",
+        "use": "sig"
+      }
+    ]
+  }
+}

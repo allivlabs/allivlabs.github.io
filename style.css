@@ -47,10 +47,8 @@ h1,h2{font-weight:700;letter-spacing:-.05em;line-height:.98}
 .plain .block{padding:0}
 .col{max-width:36em;display:grid;gap:18px}
 
-footer{min-height:78svh;padding:var(--pad);background:var(--warm);display:flex;flex-direction:column;justify-content:space-between;gap:56px}
-.mean{font-size:clamp(40px,6.6vw,112px);line-height:1;letter-spacing:-.05em;font-weight:700}
-.mean+p{margin-top:20px;font-size:clamp(20px,1.9vw,30px);line-height:1.4;letter-spacing:-.03em;font-weight:600}
-.ends{display:flex;flex-wrap:wrap;gap:14px 40px;font-size:clamp(20px,1.7vw,27px);font-weight:700;letter-spacing:-.03em}
+footer{padding:var(--pad);background:var(--warm)}
+.ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;font-size:clamp(24px,3.1vw,50px);font-weight:700;letter-spacing:-.03em}
 .ends a,.go{background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}.ends a:hover,.go:hover{background-size:0 2px}
 .go{justify-self:start;font-weight:700;font-size:clamp(20px,1.7vw,27px);letter-spacing:-.03em}
 

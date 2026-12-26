@@ -18,8 +18,7 @@ def side(cur):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="side"><a class="home" href="/" aria-label="ALLIV home">{FACE}</a><button class="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 <div class="menu" id="menu"><nav aria-label="Main">{li}</nav><small><a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a><a href="https://github.com/allivlabs">GitHub</a></small></div></div>'''
-FOOT='''<footer><div><p class="mean">ally + live</p><p>A companion that lives alongside you.<br><span lang="ko">곁에서 함께 살아가는 동반자.</span></p></div>
-<p class="ends"><a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a><a href="https://github.com/allivlabs">GitHub</a></p></footer>'''
+FOOT='''<footer><p class="ends"><a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a><a href="https://github.com/allivlabs">GitHub</a></p></footer>'''
 def items(ps):
     if not ps:return '<ul class="items"><li><div><b>The first one is on its way.</b><p class="text" lang="ko">첫 제품을 준비하고 있습니다.</p></div></li></ul>'
     return '<ul class="items">'+''.join(f'<li><a href="{e(p["url"])}"><b>{e(p["name"])}</b><p class="text">{e(p["line"])}<br><span lang="ko">{e(p["ko"])}</span></p></a></li>' for p in ps)+'</ul>'

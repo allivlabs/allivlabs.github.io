@@ -19,8 +19,8 @@ svg{overflow:visible;fill:var(--ink)}
 main,footer{margin-left:var(--side)}
 
 h1,h2{font-weight:700;letter-spacing:-.05em;line-height:.98}
-.hero{background:var(--warm);min-height:100svh;padding:var(--pad);display:grid;grid-template-rows:1fr auto;gap:40px}
-.hero .mouth{stroke:#fff}
+.hero{background:var(--warm);color:#fff;min-height:100svh;padding:var(--pad);display:grid;grid-template-rows:1fr auto;gap:40px}
+.hero .word{fill:#fff}.hero .mouth{stroke:#fff}
 .word{align-self:center;width:min(100%,1180px,146svh)}
 .line{display:flex;justify-content:space-between;align-items:baseline;gap:10px 48px;flex-wrap:wrap}
 .line h1{font-size:clamp(26px,2.9vw,48px);letter-spacing:-.035em;line-height:1.15;font-weight:600}
@@ -47,7 +47,7 @@ h1,h2{font-weight:700;letter-spacing:-.05em;line-height:.98}
 .plain .block{padding:0}
 .col{max-width:36em;display:grid;gap:18px}
 
-footer{padding:var(--pad);background:var(--warm)}
+footer{padding:var(--pad);background:var(--warm);color:#fff}
 .ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;font-size:clamp(24px,3.1vw,50px);font-weight:700;letter-spacing:-.03em}
 .ends a,.go{background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}.ends a:hover,.go:hover{background-size:0 2px}
 .go{justify-self:start;font-weight:700;font-size:clamp(20px,1.7vw,27px);letter-spacing:-.03em}

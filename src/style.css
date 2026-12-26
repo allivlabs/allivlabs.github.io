@@ -1,0 +1,75 @@
+:root{--ink:#2a0f0a;--warm:#ff5a36;--side:248px;--pad:clamp(24px,4.4vw,72px)}
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:var(--ink);font:500 18px/1.5 "Wanted Sans Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:2px}
+[lang=ko]{word-break:keep-all}
+.skip{position:fixed;left:16px;top:-80px;z-index:9;background:var(--ink);color:#fff;padding:12px 18px}.skip:focus{top:16px}
+svg{overflow:visible;fill:var(--ink)}
+.smile{fill:none;stroke:var(--warm);stroke-linecap:round}
+
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);padding:36px 28px 34px 40px;display:flex;flex-direction:column;z-index:5;view-transition-name:side}
+.home{align-self:flex-start;display:block}.home svg{display:block;height:58px}
+.side nav{margin-block:auto;display:grid;gap:2px}
+.side nav a{display:flex;align-items:center;gap:0;padding:9px 0;font-size:20px;line-height:1.2;letter-spacing:-.025em;font-weight:600}
+.side nav svg{height:17px;width:0;opacity:0;transition:width .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.side nav a:hover svg,.side nav [aria-current] svg{width:10px;margin-right:12px;opacity:1}
+.side nav hr{border:0;height:18px}
+.side small{display:grid;gap:4px;font-size:15px;letter-spacing:-.015em}.side small a:hover{text-decoration:underline;text-underline-offset:.25em}
+.open{display:none}
+main,footer{margin-left:var(--side)}
+
+h1,h2{font-weight:700;letter-spacing:-.05em;line-height:.98}
+.hero{background:var(--warm);min-height:100svh;padding:var(--pad);display:grid;grid-template-rows:1fr auto;gap:40px}
+.hero .mouth{stroke:#fff}
+.word{align-self:center;width:min(100%,1180px,146svh)}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:10px 48px;flex-wrap:wrap}
+.line h1{font-size:clamp(26px,2.9vw,48px);letter-spacing:-.035em;line-height:1.15;font-weight:600}
+.line p{font-size:clamp(19px,1.8vw,29px);letter-spacing:-.03em;font-weight:600}
+.story{height:420svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage svg,.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.step{position:absolute;inset:auto var(--pad) var(--pad);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px;align-items:end}
+.step h2{font-size:clamp(52px,8.4vw,140px)}
+.text{font-size:clamp(19px,1.65vw,27px);line-height:1.38;letter-spacing:-.025em}.text b{font-weight:700}
+
+.lead{padding:var(--pad);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:28px}
+.lead h1{font-size:clamp(60px,10.5vw,176px)}
+.scene{position:relative;min-height:300px}
+.lead .say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px}
+.big{font-size:clamp(26px,2.7vw,44px);line-height:1.16;letter-spacing:-.035em;font-weight:600}
+.block{padding:0 var(--pad) clamp(72px,11vw,150px)}
+.block h2{font-size:clamp(30px,3.4vw,54px);letter-spacing:-.04em;margin-bottom:26px}
+.items{list-style:none;padding:0}.items a,.items div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 48px;padding:22px 0;border-top:2px solid var(--ink)}
+.items b{font-size:clamp(23px,2.2vw,36px);line-height:1.15;letter-spacing:-.035em;font-weight:700}
+.items a:hover b{color:var(--warm)}
+.plain{padding:var(--pad);display:grid;gap:clamp(40px,6vw,84px);align-content:start;min-height:100svh}
+.plain h1{font-size:clamp(52px,8.4vw,140px)}
+.plain .block{padding:0}
+.col{max-width:36em;display:grid;gap:18px}
+
+footer{min-height:78svh;padding:var(--pad);background:var(--warm);display:flex;flex-direction:column;justify-content:space-between;gap:56px}
+.mean{font-size:clamp(40px,6.6vw,112px);line-height:1;letter-spacing:-.05em;font-weight:700}
+.mean+p{margin-top:20px;font-size:clamp(20px,1.9vw,30px);line-height:1.4;letter-spacing:-.03em;font-weight:600}
+.ends{display:flex;flex-wrap:wrap;gap:14px 40px;font-size:clamp(20px,1.7vw,27px);font-weight:700;letter-spacing:-.03em}
+.ends a,.go{background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}.ends a:hover,.go:hover{background-size:0 2px}
+.go{justify-self:start;font-weight:700;font-size:clamp(20px,1.7vw,27px);letter-spacing:-.03em}
+
+@media (max-width:860px){
+:root{--side:0px}
+.side{inset:0 0 auto;width:auto;height:64px;padding:0 var(--pad);flex-direction:row;align-items:center;justify-content:space-between;background:#fff}
+.home{align-self:center}.home svg{height:34px}
+.open{display:block;border:0;background:none;color:inherit;font:600 18px/44px "Wanted Sans Variable",sans-serif;letter-spacing:-.02em;padding:0 4px;cursor:pointer}
+.side .menu{display:none;position:fixed;inset:64px 0 0;width:auto;height:auto;background:#fff;padding:12px var(--pad) 32px;overflow:auto}
+.on .menu{display:flex;flex-direction:column}
+.side nav{margin-block:0 auto}.side nav a{font-size:34px;letter-spacing:-.04em;padding:10px 0;font-weight:700}
+.side nav svg{height:28px}.side nav [aria-current] svg{width:17px}.side small{font-size:18px;margin-top:28px}
+.hero,.lead{padding-top:88px}.plain{padding-top:104px}
+.step,.lead .say,.items a,.items div{grid-template-columns:1fr}
+.lead{min-height:92svh}}
+@media (min-width:861px){.menu{display:contents}}
+
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}@view-transition{navigation:none}}

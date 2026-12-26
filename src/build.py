@@ -91,5 +91,5 @@ page('404','Not found | ALLIV','This page is not here.','<section class="plain">
 import base64
 script=rd('connect.js')
 relay=rd('connect.html').replace('{HASH}','sha256-'+base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()).replace('{SCRIPT}',script)
-for n in ('','facebook','instagram','linkedin','threads'):
+for n in ('','bluesky','facebook','instagram','linkedin','linkedin_pages','pinterest','threads'):
     f=R/'connect'/n/'index.html';f.parent.mkdir(parents=True,exist_ok=True);f.write_text(relay,'utf-8',newline='\n')

@@ -1,4 +1,6 @@
 (function () {
+  // Another site must not run this page inside its own.
+  if (window.top !== window.self) return
   var network = /^\/connect\/([a-z_]+)\/$/.exec(location.pathname)
   var query = new URLSearchParams(location.search)
   if (!network || !query.get('state') || !(query.get('code') || query.get('error'))) return

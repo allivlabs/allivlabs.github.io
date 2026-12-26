@@ -6,7 +6,7 @@
 <title>ALLIV Connect</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EaLOZh4T+4nYP9R52MLdhjDxu9AMYg+KL3LcXCfdQbU='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4RYD51NPLiPbTi4RobOhyY5IO9qRP/HwAJ9iJwDqa7I='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <style>body{max-width:30rem;margin:18vh auto;padding:0 1.5rem;font:1rem/1.6 system-ui,sans-serif;color:#1b1b1b;background:#fff}h1{font-size:1.3rem}button,a.go{display:inline-block;margin:.5rem .5rem 0 0;padding:.6rem 1rem;font:inherit;color:#fff;background:#1b1b1b;border:0;border-radius:.4rem;text-decoration:none;cursor:pointer}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -19,6 +19,8 @@
 </div>
 </main>
 <script>(function () {
+  // Another site must not run this page inside its own.
+  if (window.top !== window.self) return
   var network = /^\/connect\/([a-z_]+)\/$/.exec(location.pathname)
   var query = new URLSearchParams(location.search)
   if (!network || !query.get('state') || !(query.get('code') || query.get('error'))) return

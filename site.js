@@ -15,14 +15,14 @@ const FILM = {
   wide: { coral: [[.575, .52, .74, -6], [.5, .74, .36, -14], [.56, .61, .6, 3], [.535, .54, .56, -2]], cream: [[.84, .58, .57, 7], [.85, .3, .27, 12], [.84, .64, .48, -3], [.832, .54, .56, 2]], say: [[.47, .13], [.66, .2]] },
   tall: { coral: [[.32, .66, .8, -6], [.29, .82, .5, -14], [.29, .77, .7, 3], [.27, .7, .5, -2]], cream: [[.755, .72, .6, 7], [.76, .55, .36, 12], [.76, .81, .54, -3], [.735, .7, .5, 2]], say: [[.07, .45], [.3, .545]] },
 }
-// The other pages hold one moment. x, y, size: in parts of the room. pose: 0 front, 1 greeting, 2 turned, 3 asleep.
+// The other pages hold one moment. x, y, size: in parts of the room. The pose itself is chosen in build.py.
 const ONE = {
-  characters: { coral: [.29, .62, .58, -9], cream: [.76, .36, .45, 10], pose: [1, 1] },
-  social: { coral: [.28, .6, .6, 3], cream: [.755, .645, .48, -3], pose: [2, 2], say: [[.06, .1], [.4, .2]], sayTall: [[.06, -.03], [.33, .12]] },
-  learning: { coral: [.268, .54, .49, -2], cream: [.732, .54, .49, 2], pose: [3, 3], dusk: 1 },
-  products: { coral: [.3, .56, .6, -4], cream: [.77, .6, .46, 4], pose: [1, 2] },
-  about: { coral: [.34, .53, .68, -6], cream: [.745, .6, .53, 7], pose: [0, 0] },
-  lost: { cream: [.52, .54, .6, -12], pose: [2] },
+  characters: { coral: [.29, .62, .58, -9], cream: [.76, .36, .45, 10] },
+  social: { coral: [.28, .6, .6, 3], cream: [.755, .645, .48, -3], say: [[.06, .1], [.4, .2]], sayTall: [[.06, -.03], [.33, .12]] },
+  learning: { coral: [.268, .54, .49, -2], cream: [.732, .54, .49, 2], dusk: 1 },
+  products: { coral: [.3, .56, .6, -4], cream: [.77, .6, .46, 4] },
+  about: { coral: [.34, .53, .68, -6], cream: [.745, .6, .53, 7] },
+  lost: { cream: [.52, .54, .6, -12] },
   quiet: {},
 }
 const SEA = `precision highp float;varying vec2 v;uniform sampler2D pic;uniform vec2 box;uniform float t,down,zoom,dusk;uniform vec4 body[2];uniform vec4 drops[8];
@@ -59,7 +59,7 @@ function film(root) {
     otters.forEach((o, i) => {
       const a = one ? plan[o.name] : plan[o.name][n], b = one ? a : plan[o.name][n + 1], x = mix(a[0], b[0], k) * W, y = mix(a[1], b[1], k) * H + Math.sin(t * .9 + i * 1.7) * 5, s = mix(a[2], b[2], k) * unit, turn = mix(a[3], b[3], k) + Math.sin(t * .6 + i * 2.1) * 1.3
       o.el.style.left = o.el.style.top = 0; o.el.style.transform = `translate(${x}px,${y}px) rotate(${turn}deg) scale(${s / 600})`
-      const pose = one ? plan.pose[i] : Math.round(q - (i ? .04 : -.04)) // a pose changes at once, with a small squash, like stop motion; never two faces on top of each other
+      const pose = one ? 0 : Math.round(q - (i ? .04 : -.04)) // a pose changes at once, with a small squash, like stop motion; never two faces on top of each other
       if (pose !== o.pose) {
         o.poses.forEach((img, j) => img.style.opacity = j === pose ? 1 : 0)
         if (o.pose !== undefined && !calm.matches) o.poses[pose].animate([{ scale: '1.1 .86' }, { scale: '.95 1.06', offset: .45 }, { scale: '1' }], { duration: 420, easing: 'ease-out' })

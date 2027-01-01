@@ -52,12 +52,13 @@ def page(path,title,desc,body,foot=True,over=False):
     f=R/('404.html' if path=='404' else (path+'/index.html').lstrip('/'));f.parent.mkdir(exist_ok=True);f.write_text(t,'utf-8',newline='\n')
 # Home: one sheet of water and the same two otters all the way. Each pose is a cut-out picture; src/site.js moves them while the page scrolls.
 POSES=('front','wave','side','sleep')
-def otter(n):
-    return f'<div class="otter" data-name="{n}">'+''.join(f'<img src="/art/{n}-{q}.webp?v={V}" alt="">' for q in POSES)+'</div>'
+ONE={'characters':('wave','wave'),'social':('side','side'),'learning':('sleep','sleep'),'products':('wave','side'),'about':('front','front'),'lost':(None,'side')}
+def otter(n,poses=POSES):
+    return f'<div class="otter" data-name="{n}">'+''.join(f'<img src="/art/{n}-{q}.webp?v={V}" alt="">' for q in poses)+'</div>'
 SEA=f'data-water="/art/water.webp?v={V}"'
-def one(scene,title,text,names=('coral','cream'),extra=''): # every other page: the same water and otters, one pose, the text beside them
+def one(scene,title,text,extra=''): # every other page: the same water and otters, one pose, the text beside them
     return f'''<div class="film one {scene}" data-scene="{scene}"><div class="sea" {SEA}></div>
-<div class="room" aria-hidden="true">{"".join(otter(n) for n in names)}{extra}</div><h1>{title}</h1><div class="body">{text}</div></div>'''
+<div class="room" aria-hidden="true">{"".join(otter(n,(q,)) for n,q in zip(("coral","cream"),ONE[scene]) if q)}{extra}</div><h1>{title}</h1><div class="body">{text}</div></div>'''
 def two(a,k):
     return f'<p class="big">{a}</p><p class="big" lang="ko">{k}</p>'
 def bubbles():
@@ -93,7 +94,7 @@ legal('terms','Terms','ALLIV Marketing is for the people who run our channels. I
 ('Your channel.',f'Connect only a channel you own or manage. You can disconnect it at any time at {PERMS}.'),
 ('No guarantee.','The tool is provided as it is and may change or stop.'),
 ('Contact.',MAIL)])
-page('404','Not found | ALLIV','This page is not here.',one('lost','Not here','<p class="big">This page does not exist.<br><span lang="ko">없는 페이지입니다.</span></p><a class="go" href="/">Go home</a>',('cream',)),False,True)
+page('404','Not found | ALLIV','This page is not here.',one('lost','Not here','<p class="big">This page does not exist.<br><span lang="ko">없는 페이지입니다.</span></p><a class="go" href="/">Go home</a>'),False,True)
 (R/'style.css').write_text(rd('style.css'),'utf-8',newline='\n');(R/'site.js').write_text(rd('site.js'),'utf-8',newline='\n')
 (R/'logo.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" fill="#2a0f0a">{m}</svg>\n','utf-8',newline='\n')
 (S/'banner-built.html').write_text(rd('banner.html').replace('@BOX@',box).replace('@MARK@',MARK),'utf-8')

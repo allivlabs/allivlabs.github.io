@@ -50,40 +50,35 @@ def page(path,title,desc,body,foot=True,over=False):
 </html>
 '''
     f=R/('404.html' if path=='404' else (path+'/index.html').lstrip('/'));f.parent.mkdir(exist_ok=True);f.write_text(t,'utf-8',newline='\n')
-ALT={'home':'Two plush sea otters, a coral one and a cream one, float on clear water and hold paws.','meet':'The two otters, far apart on the water, look at each other.','talk':'The cream otter raises a paw and tells a story. The coral one tilts its head and listens.','grow':'The two otters, now the same size, sit side by side on the shore.'}
-def pic(n,lazy=True):
-    phone='' if n=='talk' else f'<source media="(max-width:860px)" srcset="/art/{n}-phone.webp?v={V}">'
-    return f'<picture>{phone}<img src="/art/{n}.webp?v={V}" alt="{ALT[n]}"{" loading=lazy" if lazy else ""}></picture>'
-def water(n,eyes='',lazy=True):
-    return f'<div class="water"{eyes}>{pic(n,lazy)}</div>'
-ART={'characters':'meet','social':'talk','learning':'grow'}
-def scene(f,lazy=True):
-    n=ART[f[0]];return water(n,lazy=lazy) if n=='meet' else '<div class="still">'+pic(n,lazy)+'</div>'
 # Home: one sheet of water and the same two otters all the way. Each pose is a cut-out picture; src/site.js moves them while the page scrolls.
 POSES=('front','wave','side','sleep')
 def otter(n):
     return f'<div class="otter" data-name="{n}">'+''.join(f'<img src="/art/{n}-{q}.webp?v={V}" alt="">' for q in POSES)+'</div>'
+SEA=f'data-water="/art/water.webp?v={V}"'
+def one(scene,title,text,names=('coral','cream'),extra=''): # every other page: the same water and otters, one pose, the text beside them
+    return f'''<div class="film one {scene}" data-scene="{scene}"><div class="sea" {SEA}></div>
+<div class="room" aria-hidden="true">{"".join(otter(n) for n in names)}{extra}</div><h1>{title}</h1><div class="body">{text}</div></div>'''
+def two(a,k):
+    return f'<p class="big">{a}</p><p class="big" lang="ko">{k}</p>'
+def bubbles():
+    return '<p class="bubble">A reply is good.<br><span lang="ko">대답도 좋지만,</span></p><p class="bubble">A reason to write back is better.<br><span lang="ko">다시 말을 걸고 싶어지면 더 좋습니다.</span></p>'
 def words(f):
     return f'<section class="words"><h2>{f[2]}</h2><p>{f[3]}<br><span lang="ko">{f[4]}</span></p><a class="go" href="/{f[0]}/">{f[1]}</a></section>'
 M,T,G=FIELDS
-page('','ALLIV','We focus on relationships. 우리는 관계에 집중합니다.',f'''<div class="film"><div class="sea" data-water="/art/water.webp?v={V}">
+page('','ALLIV','We focus on relationships. 우리는 관계에 집중합니다.',f'''<div class="film"><div class="sea" {SEA}>
 <div class="pair" role="img" aria-label="Two plush sea otters float on clear water. They greet each other, talk, and fall asleep holding paws.">{otter("coral")}{otter("cream")}</div>
-<p class="bubble">A reply is good.<br><span lang="ko">대답도 좋지만,</span></p><p class="bubble">A reason to write back is better.<br><span lang="ko">다시 말을 걸고 싶어지면 더 좋습니다.</span></p>
+{bubbles()}
 <section class="words"><h1>We focus on relation&shy;ships.</h1><p lang="ko">우리는 관계에 집중합니다.</p></section>{"".join(words(f) for f in FIELDS)}</div></div>
 <section class="say last"><p class="big">{M[6]}</p><p class="big" lang="ko">{M[7]}</p></section>
 <img class="peek" src="/art/peek.webp?v={V}" alt="" loading="lazy">''',over=True)
-for n,f in enumerate(FIELDS):
+for f in FIELDS:
     mine=[p for p in products if p['field']==f[0]]
-    page(f[0],f'{f[1]} | ALLIV',f'{f[6]} {f[7]}',f'''<section class="lead {ART[f[0]]}">{scene(f,False)}<h1>{f[2]}</h1></section>
-<section class="say"><p class="big">{f[6]}</p><p class="big" lang="ko">{f[7]}</p></section>
-<section class="block"><h2>{f[1]}</h2>{items(mine)}</section>''',over=True)
-page('products','Products | ALLIV','What ALLIV makes. ALLIV가 만드는 것.','<section class="plain"><h1>Products</h1>'+(''.join(f'<div class="block"><h2>{f[1]}</h2>{items(q)}</div>' for f in FIELDS if (q:=[p for p in products if p['field']==f[0]])) or items([]))+'</section>')
-page('about','About | ALLIV','ALLIV is ally + live. We focus on relationships.','''<section class="plain"><h1>About</h1><div class="col"><p class="big">ALLIV is ally + live. We make companions that live alongside people, and we focus on the relationship between them.</p>
-<p class="big" lang="ko">ALLIV는 동반자(ally)와 삶(live)을 합친 이름입니다. 사람 곁에서 함께 살아가는 존재를 만들고, 그 사이의 관계에 집중합니다.</p></div>
-<div class="col text"><p><b>Meet, talk, grow.</b> A relationship starts when two meet, goes on while they talk, and lasts when they grow together. Characters, social and learning are those three moments.</p>
-<p lang="ko"><b>만나고, 이야기하고, 자랍니다.</b> 관계는 만나면서 시작되고, 이야기하며 이어지고, 함께 자라며 오래갑니다. 캐릭터, 소셜, 교육은 그 세 순간입니다.</p></div></section>''')
+    page(f[0],f'{f[1]} | ALLIV',f'{f[6]} {f[7]}',one(f[0],f[2],(two(f[3],f[4]) if f[0]=='social' else two(f[6],f[7]))+items(mine),extra=bubbles() if f[0]=='social' else ''),over=True)
+page('products','Products | ALLIV','What ALLIV makes. ALLIV가 만드는 것.',one('products','Products',''.join(f'<h2>{f[1]}</h2>{items(q)}' for f in FIELDS if (q:=[p for p in products if p['field']==f[0]])) or items([])),over=True)
+page('about','About | ALLIV','ALLIV is ally + live. We focus on relationships.',one('about','About',two('ALLIV is ally + live. We make companions that live alongside people, and we focus on the relationship between them.','ALLIV는 동반자(ally)와 삶(live)을 합친 이름입니다. 사람 곁에서 함께 살아가는 존재를 만들고, 그 사이의 관계에 집중합니다.')+'''<p class="text"><b>Meet, talk, grow.</b> A relationship starts when two meet, goes on while they talk, and lasts when they grow together. Characters, social and learning are those three moments.</p>
+<p class="text" lang="ko"><b>만나고, 이야기하고, 자랍니다.</b> 관계는 만나면서 시작되고, 이야기하며 이어지고, 함께 자라며 오래갑니다. 캐릭터, 소셜, 교육은 그 세 순간입니다.</p>'''),over=True)
 def legal(path,title,lead,ko,rows):
-    page(path,f'{title} | ALLIV',lead,f'<section class="plain"><h1>{title}</h1><div class="col"><p class="big">{lead}</p><p class="big" lang="ko">{ko}</p></div><div class="col text">'+''.join(f'<p><b>{a}</b> {b}</p>' for a,b in rows)+'<p>Last updated: 26 December 2026.</p></div></section>')
+    page(path,f'{title} | ALLIV',lead,f'<div class="film one quiet" data-scene="quiet"><div class="sea" {SEA}></div><h1>{title}</h1><img class="peek" src="/art/peek.webp?v={V}" alt=""></div><section class="paper"><div class="col"><p class="big">{lead}</p><p class="big" lang="ko">{ko}</p></div><div class="col text">'+''.join(f'<p><b>{a}</b> {b}</p>' for a,b in rows)+'<p>Last updated: 26 December 2026.</p></div></section>',over=True)
 PERMS='<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>'
 MAIL='<a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a>'
 legal('privacy','Privacy','ALLIV Marketing is the tool we use to run our own YouTube channels.','ALLIV Marketing은 저희가 직접 운영하는 YouTube 채널을 관리하는 도구입니다.',[
@@ -98,7 +93,7 @@ legal('terms','Terms','ALLIV Marketing is for the people who run our channels. I
 ('Your channel.',f'Connect only a channel you own or manage. You can disconnect it at any time at {PERMS}.'),
 ('No guarantee.','The tool is provided as it is and may change or stop.'),
 ('Contact.',MAIL)])
-page('404','Not found | ALLIV','This page is not here.','<section class="plain"><h1>Not here</h1><div class="col"><p class="big">This page does not exist.<br><span lang="ko">없는 페이지입니다.</span></p><a class="go" href="/">Go home</a></div></section>',False)
+page('404','Not found | ALLIV','This page is not here.',one('lost','Not here','<p class="big">This page does not exist.<br><span lang="ko">없는 페이지입니다.</span></p><a class="go" href="/">Go home</a>',('cream',)),False,True)
 (R/'style.css').write_text(rd('style.css'),'utf-8',newline='\n');(R/'site.js').write_text(rd('site.js'),'utf-8',newline='\n')
 (R/'logo.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" fill="#2a0f0a">{m}</svg>\n','utf-8',newline='\n')
 (S/'banner-built.html').write_text(rd('banner.html').replace('@BOX@',box).replace('@MARK@',MARK),'utf-8')

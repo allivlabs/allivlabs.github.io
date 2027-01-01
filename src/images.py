@@ -1,4 +1,5 @@
-"""Draws banner, share image, icon and profile pictures from the vector mark. Needs Playwright. Run after build.py."""
+"""Draws banner, icon and profile pictures from the vector mark. Needs Playwright. Run after build.py.
+share.png is a 1280 by 640 screenshot of the home page without the menu."""
 import pathlib
 from playwright.sync_api import sync_playwright
 S=pathlib.Path(__file__).parent;R=S.parent;box=(S/'mark-box.txt').read_text();m=(S/'mark-inner.txt').read_text()
@@ -8,8 +9,8 @@ def pic(bg,ink,smile,word):
     return f'<style>*{{margin:0}}body{{width:1024px;height:1024px;display:grid;place-items:center;background:{bg}}}</style>{x}'
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for h,out,t in((480,R.parent/'.github/profile/banner-orange.png',2),(640,R/'share.png',1)):
-        g=b.new_page(viewport={'width':1280,'height':h},device_scale_factor=t);g.goto((S/'banner-built.html').as_uri()+('#share' if h==640 else ''));g.wait_for_timeout(800);g.screenshot(path=out)
+    for h,out,t in((480,R.parent/'.github/profile/banner-orange.png',2),):
+        g=b.new_page(viewport={'width':1280,'height':h},device_scale_factor=t);g.goto((S/'banner-built.html').as_uri());g.wait_for_timeout(800);g.screenshot(path=out)
     O=R/'brand';O.mkdir(exist_ok=True);W,K,C='#fff','#2a0f0a','#ff5a36'
     for n,a in(('logo-orange',(C,W,W,1)),('logo-white',(W,K,C,1)),('face-orange',(C,W,W,0)),('face-white',(W,K,C,0))):
         g=b.new_page(viewport={'width':1024,'height':1024});g.set_content(pic(*a));g.screenshot(path=O/f'{n}.png')

@@ -5,25 +5,22 @@ S=pathlib.Path(__file__).parent;R=S.parent;e=html.escape
 rd=lambda n:(S/n).read_text('utf-8')
 box=rd('mark-box.txt');m=rd('mark-inner.txt');i=m.index('<rect');j=m.index('<path',i);k=m.index('<path class="mouth"')
 MARK=m[:i]+m[j:k]+'<g class="look">'+m[i:j]+m[k:]+'</g>'
-EYES='<rect class="eye" width="133" height="418"/><rect class="eye" x="274" width="133" height="418"/>'
-FACE='<svg viewBox="-42 0 490 762" aria-hidden="true"><g class="look">'+EYES+'<path class="smile" stroke-width="115" d="M17 610C118 733 288 733 390 610"/></g></svg>'
-BARS='<svg viewBox="0 0 407 700" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><path d="M0 0h140v700H0zM267 0h140v700H267z" fill="#ff5a36"/></svg>'
-V=hashlib.sha1((rd('style.css')+rd('faces.js')).encode()).hexdigest()[:8] # changes the address when the file changes, so no old copy is shown
+V=hashlib.sha1((rd('style.css')+rd('site.js')).encode()).hexdigest()[:8] # changes the address when the file changes, so no old copy is shown
 products=json.loads(rd('products.json'))
 FIELDS=[('characters','Characters','Meet','Someone you are glad to see.','만나면 반가운 존재.','캐릭터','We make characters for the second meeting, not only the first.','첫 만남보다, 다시 만나고 싶은 캐릭터를 만듭니다.'),
 ('social','Social','Talk','A place where the conversation goes on.','이야기가 이어지는 곳.','소셜','A reply is good. A reason to write back is better.','대답에서 끝나지 않고, 다시 말을 걸고 싶어지는 이야기를 만듭니다.'),
 ('learning','Learning','Grow','Time spent growing side by side.','나란히 자라는 시간.','교육','People learn better next to someone.','혼자 하는 공부보다, 곁에 누군가 있는 배움을 만듭니다.')]
 NAV=[(f[0],f[1]) for f in FIELDS]+[None,('products','Products'),('about','About')]
 def side(cur):
-    li=''.join('<hr>' if n is None else f'<a href="/{n[0]}/"{" aria-current=page" if n[0]==cur else ""}>{BARS}{n[1]}</a>' for n in NAV)
+    li=''.join('' if n is None else f'<a href="/{n[0]}/"{" aria-current=page" if n[0]==cur else ""}>{n[1]}</a>' for n in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="side"><a class="home" href="/" aria-label="ALLIV home">{FACE}</a><button class="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-<div class="menu" id="menu"><nav aria-label="Main">{li}</nav><small><a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a><a href="https://github.com/allivlabs">GitHub</a></small></div></div>'''
+<header class="top"><a class="home" href="/"><svg viewBox="{box}" role="img" aria-label="ALLIV home">{MARK}</svg></a><button class="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Main">{li}</nav></header>'''
 FOOT='''<footer><p class="ends"><a href="mailto:allivlabs@gmail.com">allivlabs@gmail.com</a><a href="https://github.com/allivlabs">GitHub</a><a href="/privacy/">Privacy</a></p></footer>'''
 def items(ps):
     if not ps:return '<ul class="items"><li><div><b>The first one is on its way.</b><p class="text" lang="ko">첫 제품을 준비하고 있습니다.</p></div></li></ul>'
     return '<ul class="items">'+''.join(f'<li><a href="{e(p["url"])}"><b>{e(p["name"])}</b><p class="text">{e(p["line"])}<br><span lang="ko">{e(p["ko"])}</span></p></a></li>' for p in ps)+'</ul>'
-def page(path,title,desc,body,foot=True):
+def page(path,title,desc,body,foot=True,over=False):
     url='https://allivlabs.github.io/'+(path+'/' if path and path!='404' else '')
     t=f'''<!doctype html>
 <html lang="en">
@@ -41,9 +38,9 @@ def page(path,title,desc,body,foot=True):
 <link rel="icon" href="/face.png?v={V}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="/style.css?v={V}">
-<script src="/faces.js?v={V}" defer></script>
+<script src="/site.js?v={V}" defer></script>
 </head>
-<body>
+<body{' class="over"' if over else ''}>
 {side(path)}
 <main id="main">
 {body}
@@ -53,15 +50,25 @@ def page(path,title,desc,body,foot=True):
 </html>
 '''
     f=R/('404.html' if path=='404' else (path+'/index.html').lstrip('/'));f.parent.mkdir(exist_ok=True);f.write_text(t,'utf-8',newline='\n')
-steps=''.join(f'<section class="step"><h2>{f[2]}</h2><div class="text"><p><b>{f[1]}.</b> {f[3]}</p><p lang="ko">{f[5]}. {f[4]}</p></div></section>' for f in FIELDS)
-page('','ALLIV','We focus on relationships. 우리는 관계에 집중합니다.',f'''<section class="hero"><svg class="word" viewBox="{box}" role="img" aria-label="alliv">{MARK}</svg>
-<div class="line"><h1>We focus on relationships.</h1><p lang="ko">우리는 관계에 집중합니다.</p></div></section>
-<div class="story"><div class="stage"><svg aria-hidden="true"></svg>{steps}</div></div>''')
+ALT={'home':'Two plush sea otters, a coral one and a cream one, float on clear water and hold paws.','meet':'The two otters, far apart on the water, look at each other.','talk':'The cream otter raises a paw and tells a story. The coral one tilts its head and listens.','grow':'The two otters, now the same size, sit side by side on the shore.'}
+def pic(n,lazy=True):
+    phone='' if n=='talk' else f'<source media="(max-width:860px)" srcset="/art/{n}-phone.webp?v={V}">'
+    return f'<picture>{phone}<img src="/art/{n}.webp?v={V}" alt="{ALT[n]}"{" loading=lazy" if lazy else ""}></picture>'
+def water(n,eyes='',lazy=True):
+    return f'<div class="water"{eyes}>{pic(n,lazy)}</div>'
+EYES=' data-eyes=".5785 .3124 .038 .6765 .3207 .038 .7523 .395 .034 .8288 .4085 .034" data-eyes-phone=".2926 .5321 .021 .4703 .536 .021 .604 .5786 .019 .74 .586 .019"'
+ART={'characters':'meet','social':'talk','learning':'grow'}
+def scene(f,lazy=True):
+    n=ART[f[0]];return water(n,lazy=lazy) if n=='meet' else '<div class="still">'+pic(n,lazy)+'</div>'
+steps=''.join(f'<section class="step {ART[f[0]]}">{scene(f)}<div class="words"><h2>{f[2]}</h2><p>{f[3]}<br><span lang="ko">{f[4]}</span></p><a class="go" href="/{f[0]}/">{f[1]}</a></div></section>' for f in FIELDS)
+hero=water('home',EYES,False)
+page('','ALLIV','We focus on relationships. 우리는 관계에 집중합니다.',f'''<section class="hero">{hero}<div class="words"><h1>We focus on relation&shy;ships.</h1><p lang="ko">우리는 관계에 집중합니다.</p></div></section>
+{steps}''',over=True)
 for n,f in enumerate(FIELDS):
     mine=[p for p in products if p['field']==f[0]]
-    page(f[0],f'{f[1]} | ALLIV',f'{f[6]} {f[7]}',f'''<section class="lead"><h1>{f[2]}</h1><div class="scene" data-kind="{f[2].lower()}"><svg aria-hidden="true"></svg></div>
-<div class="say"><p class="big">{f[6]}</p><p class="big" lang="ko">{f[7]}</p></div></section>
-<section class="block"><h2>{f[1]}</h2>{items(mine)}</section>''')
+    page(f[0],f'{f[1]} | ALLIV',f'{f[6]} {f[7]}',f'''<section class="lead {ART[f[0]]}">{scene(f,False)}<h1>{f[2]}</h1></section>
+<section class="say"><p class="big">{f[6]}</p><p class="big" lang="ko">{f[7]}</p></section>
+<section class="block"><h2>{f[1]}</h2>{items(mine)}</section>''',over=True)
 page('products','Products | ALLIV','What ALLIV makes. ALLIV가 만드는 것.','<section class="plain"><h1>Products</h1>'+(''.join(f'<div class="block"><h2>{f[1]}</h2>{items(q)}</div>' for f in FIELDS if (q:=[p for p in products if p['field']==f[0]])) or items([]))+'</section>')
 page('about','About | ALLIV','ALLIV is ally + live. We focus on relationships.','''<section class="plain"><h1>About</h1><div class="col"><p class="big">ALLIV is ally + live. We make companions that live alongside people, and we focus on the relationship between them.</p>
 <p class="big" lang="ko">ALLIV는 동반자(ally)와 삶(live)을 합친 이름입니다. 사람 곁에서 함께 살아가는 존재를 만들고, 그 사이의 관계에 집중합니다.</p></div>
@@ -84,7 +91,7 @@ legal('terms','Terms','ALLIV Marketing is for the people who run our channels. I
 ('No guarantee.','The tool is provided as it is and may change or stop.'),
 ('Contact.',MAIL)])
 page('404','Not found | ALLIV','This page is not here.','<section class="plain"><h1>Not here</h1><div class="col"><p class="big">This page does not exist.<br><span lang="ko">없는 페이지입니다.</span></p><a class="go" href="/">Go home</a></div></section>',False)
-(R/'style.css').write_text(rd('style.css'),'utf-8',newline='\n');(R/'faces.js').write_text(rd('faces.js'),'utf-8',newline='\n')
+(R/'style.css').write_text(rd('style.css'),'utf-8',newline='\n');(R/'site.js').write_text(rd('site.js'),'utf-8',newline='\n')
 (R/'logo.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" fill="#2a0f0a">{m}</svg>\n','utf-8',newline='\n')
 (S/'banner-built.html').write_text(rd('banner.html').replace('@BOX@',box).replace('@MARK@',MARK),'utf-8')
 # Sign-in return pages of the channel tool. They forward the result to the program on the visitor's own computer.

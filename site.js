@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const calm = matchMedia('(prefers-reduced-motion:reduce)')
 
 const top_ = $('.top'), open = $('.open')
-function menu(on) { top_.classList.toggle('on', on); open.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : '' }
+function menu(on) { top_.classList.toggle('on', on); open.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; $$('main,footer').forEach(el => el.inert = on) }
 open.addEventListener('click', () => menu(!top_.classList.contains('on')))
 addEventListener('keydown', e => { if (e.key === 'Escape' && top_.classList.contains('on')) { menu(false); open.focus() } })
 matchMedia('(min-width:861px)').addEventListener('change', () => menu(false))
@@ -49,7 +49,7 @@ function film(root) {
     for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
     at = name => gl.getUniformLocation(program, name); sea.prepend(canvas); size()
   }
-  function size() { w = sea.clientWidth; h = sea.clientHeight; if (at) { const r = Math.min(devicePixelRatio, 1.5); canvas.width = w * r; canvas.height = h * r; gl.viewport(0, 0, canvas.width, canvas.height) } wake() }
+  function size() { w = sea.clientWidth; h = sea.clientHeight; if (at) { const r = Math.min(devicePixelRatio, 1.5, 4096 / h); canvas.width = w * r; canvas.height = h * r; gl.viewport(0, 0, canvas.width, canvas.height) } wake() }
   function frame(now) {
     queued = false; const box = root.getBoundingClientRect(); if (document.hidden || box.bottom < 0 || box.top > innerHeight) return
     const goal = one ? 0 : Math.min(1, Math.max(0, -box.top / (box.height - h))) * 3; q = calm.matches ? Math.round(goal) : q === null ? goal : q + (goal - q) * .13
@@ -81,7 +81,7 @@ function film(root) {
   const drop = (e, power) => { const b = sea.getBoundingClientRect(); drops.push({ x: e.clientX - b.left, y: e.clientY - b.top, power, born: performance.now() }); drops = drops.slice(-8) }
   root.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - last[0], e.clientY - last[1]) > 46) { last = [e.clientX, e.clientY]; drop(e, .8) } }); root.addEventListener('pointerdown', e => drop(e, 1.7))
   addEventListener('scroll', wake, { passive: true }); document.addEventListener('visibilitychange', wake); calm.addEventListener('change', wake); new ResizeObserver(size).observe(sea)
-  const rest = () => root.querySelectorAll('[data-src]').forEach(img => { img.src = img.dataset.src; img.decode().catch(() => {}) })
+  const rest = () => root.querySelectorAll('[data-src]').forEach(img => { img.src = img.dataset.src; img.decode().then(wake, () => {}) })
   if (document.readyState === 'complete') rest(); else addEventListener('load', rest)
   const picture = new Image(); if (gl) { picture.fetchPriority = 'high'; picture.src = sea.dataset.water; picture.decode().then(paint, () => {}) }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.remove(); at = null }); canvas.addEventListener('webglcontextrestored', paint)

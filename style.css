@@ -16,7 +16,7 @@ svg{overflow:visible;fill:var(--ink)}
 h1,h2{font-weight:700;letter-spacing:-.05em;line-height:.98}
 /* Home: the water stays, the two otters change pose and place while the page scrolls. */
 .film{height:430svh}
-.sea{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:var(--tint,linear-gradient(#0000,#0000)),var(--water) -5vw 0/1298px 866px #93dbd3}
+.sea{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--tint,linear-gradient(#0000,#0000)),var(--water) -5vw 0/1298px 866px #93dbd3}
 .learning{--tint:linear-gradient(#e6bda5e0,#f6ad9be0)}
 @keyframes flow{from{opacity:0}}
 .sea canvas{position:absolute;inset:0;width:100%;height:100%;animation:flow .6s}

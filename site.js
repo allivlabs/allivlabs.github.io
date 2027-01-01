@@ -18,7 +18,7 @@ const FILM = {
 // The other pages hold one moment. x, y, size: in parts of the room. pose: 0 front, 1 greeting, 2 turned, 3 asleep.
 const ONE = {
   characters: { coral: [.29, .62, .58, -9], cream: [.76, .36, .45, 10], pose: [1, 1] },
-  social: { coral: [.28, .6, .6, 3], cream: [.755, .645, .48, -3], pose: [2, 2], say: [[.06, .1], [.4, .2]], sayTall: [[.06, -.09], [.33, .09]] },
+  social: { coral: [.28, .6, .6, 3], cream: [.755, .645, .48, -3], pose: [2, 2], say: [[.06, .1], [.4, .2]], sayTall: [[.06, -.03], [.33, .12]] },
   learning: { coral: [.268, .54, .49, -2], cream: [.732, .54, .49, 2], pose: [3, 3], dusk: 1 },
   products: { coral: [.3, .56, .6, -4], cream: [.77, .6, .46, 4], pose: [1, 2] },
   about: { coral: [.34, .53, .68, -6], cream: [.745, .6, .53, 7], pose: [0, 0] },
@@ -58,7 +58,7 @@ function film(root) {
     const unit = one ? Math.min(W / 1.05, H) : tall ? Math.min(w, h * .6) : Math.min(h, w * .6)
     otters.forEach((o, i) => {
       const a = one ? plan[o.name] : plan[o.name][n], b = one ? a : plan[o.name][n + 1], x = mix(a[0], b[0], k) * W, y = mix(a[1], b[1], k) * H + Math.sin(t * .9 + i * 1.7) * 5, s = mix(a[2], b[2], k) * unit, turn = mix(a[3], b[3], k) + Math.sin(t * .6 + i * 2.1) * 1.3
-      o.el.style.transform = `translate(${x}px,${y}px) rotate(${turn}deg) scale(${s / 600})`
+      o.el.style.left = o.el.style.top = 0; o.el.style.transform = `translate(${x}px,${y}px) rotate(${turn}deg) scale(${s / 600})`
       const pose = one ? plan.pose[i] : Math.round(q - (i ? .04 : -.04)) // a pose changes at once, with a small squash, like stop motion; never two faces on top of each other
       if (pose !== o.pose) {
         o.poses.forEach((img, j) => img.style.opacity = j === pose ? 1 : 0)

@@ -56,14 +56,22 @@ def pic(n,lazy=True):
     return f'<picture>{phone}<img src="/art/{n}.webp?v={V}" alt="{ALT[n]}"{" loading=lazy" if lazy else ""}></picture>'
 def water(n,eyes='',lazy=True):
     return f'<div class="water"{eyes}>{pic(n,lazy)}</div>'
-EYES=' data-eyes=".5785 .3124 .038 .6765 .3207 .038 .7523 .395 .034 .8288 .4085 .034" data-eyes-phone=".2926 .5321 .021 .4703 .536 .021 .604 .5786 .019 .74 .586 .019"'
 ART={'characters':'meet','social':'talk','learning':'grow'}
 def scene(f,lazy=True):
     n=ART[f[0]];return water(n,lazy=lazy) if n=='meet' else '<div class="still">'+pic(n,lazy)+'</div>'
-steps=''.join(f'<section class="step {ART[f[0]]}">{scene(f)}<div class="words"><h2>{f[2]}</h2><p>{f[3]}<br><span lang="ko">{f[4]}</span></p><a class="go" href="/{f[0]}/">{f[1]}</a></div></section>' for f in FIELDS)
-hero=water('home',EYES,False)
-page('','ALLIV','We focus on relationships. 우리는 관계에 집중합니다.',f'''<section class="hero">{hero}<div class="words"><h1>We focus on relation&shy;ships.</h1><p lang="ko">우리는 관계에 집중합니다.</p></div></section>
-{steps}''',over=True)
+# Home: one sheet of water and the same two otters all the way. Each pose is a cut-out picture; src/site.js moves them while the page scrolls.
+POSES=('front','wave','side','sleep')
+def otter(n):
+    return f'<div class="otter" data-name="{n}">'+''.join(f'<img src="/art/{n}-{q}.webp?v={V}" alt="">' for q in POSES)+'</div>'
+def words(f):
+    return f'<section class="words"><h2>{f[2]}</h2><p>{f[3]}<br><span lang="ko">{f[4]}</span></p><a class="go" href="/{f[0]}/">{f[1]}</a></section>'
+M,T,G=FIELDS
+page('','ALLIV','We focus on relationships. 우리는 관계에 집중합니다.',f'''<div class="film"><div class="sea" data-water="/art/water.webp?v={V}">
+<div class="pair" role="img" aria-label="Two plush sea otters float on clear water. They greet each other, talk, and fall asleep holding paws.">{otter("coral")}{otter("cream")}</div>
+<p class="bubble">A reply is good.<br><span lang="ko">대답도 좋지만,</span></p><p class="bubble">A reason to write back is better.<br><span lang="ko">다시 말을 걸고 싶어지면 더 좋습니다.</span></p>
+<section class="words"><h1>We focus on relation&shy;ships.</h1><p lang="ko">우리는 관계에 집중합니다.</p></section>{"".join(words(f) for f in FIELDS)}</div></div>
+<section class="say last"><p class="big">{M[6]}</p><p class="big" lang="ko">{M[7]}</p></section>
+<img class="peek" src="/art/peek.webp?v={V}" alt="" loading="lazy">''',over=True)
 for n,f in enumerate(FIELDS):
     mine=[p for p in products if p['field']==f[0]]
     page(f[0],f'{f[1]} | ALLIV',f'{f[6]} {f[7]}',f'''<section class="lead {ART[f[0]]}">{scene(f,False)}<h1>{f[2]}</h1></section>

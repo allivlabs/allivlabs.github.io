@@ -35,6 +35,8 @@ def page(path,title,desc,body,foot=True,over=False):
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
+<link rel="preload" as="image" href="/art/water.webp?v={V}" fetchpriority="high">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="icon" href="/face.png?v={V}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="/style.css?v={V}">
@@ -53,9 +55,9 @@ def page(path,title,desc,body,foot=True,over=False):
 # Home: one sheet of water and the same two otters all the way. Each pose is a cut-out picture; src/site.js moves them while the page scrolls.
 POSES=('front','wave','side','sleep')
 ONE={'characters':('wave','wave'),'social':('side','side'),'learning':('sleep','sleep'),'products':('wave','side'),'about':('front','front'),'lost':(None,'side')}
-def otter(n,poses=POSES):
-    return f'<div class="otter" data-name="{n}">'+''.join(f'<img src="/art/{n}-{q}.webp?v={V}" alt="">' for q in poses)+'</div>'
-SEA=f'data-water="/art/water.webp?v={V}"'
+def otter(n,poses=POSES): # only the first pose is loaded with the page; src/site.js fetches the rest afterwards
+    return f'<div class="otter" data-name="{n}">'+''.join(f'<img {"data-src" if i else "src"}="/art/{n}-{q}.webp?v={V}" alt="">' for i,q in enumerate(poses))+'</div>'
+SEA=f'style="--water:url(/art/water.webp?v={V})" data-water="/art/water.webp?v={V}"'
 def one(scene,title,text,extra=''): # every other page: the same water and otters, one pose, the text beside them
     return f'''<div class="film one {scene}" data-scene="{scene}"><div class="sea" {SEA}></div>
 <div class="room" aria-hidden="true">{"".join(otter(n,(q,)) for n,q in zip(("coral","cream"),ONE[scene]) if q)}{extra}</div><h1>{title}</h1><div class="body">{text}</div></div>'''

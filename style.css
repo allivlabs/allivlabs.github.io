@@ -16,8 +16,10 @@ svg{overflow:visible;fill:var(--ink)}
 h1,h2{font-weight:700;letter-spacing:-.05em;line-height:.98}
 /* Home: the water stays, the two otters change pose and place while the page scrolls. */
 .film{height:430svh}
-.sea{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:#93dbd3 url(/art/water.webp) center/cover}
-.sea canvas{position:absolute;inset:0;width:100%;height:100%}
+.sea{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:var(--tint,linear-gradient(#0000,#0000)),var(--water) -5vw 0/1298px 866px #93dbd3}
+.learning{--tint:linear-gradient(#e6bda5e0,#f6ad9be0)}
+@keyframes flow{from{opacity:0}}
+.sea canvas{position:absolute;inset:0;width:100%;height:100%;animation:flow .6s}
 /* This place is only for a visitor whose script did not load. */
 .otter{position:absolute;left:62%;top:58%;width:0;height:0;transform:scale(.6)}.otter+.otter{left:84%;top:62%;transform:scale(.48)}.room .otter{left:32%}.room .otter+.otter{left:74%}
 .otter img{position:absolute;height:600px;width:auto;max-width:none;translate:-50% -50%;opacity:0;filter:drop-shadow(0 6px 7px #0b4f5a40)}
@@ -62,7 +64,7 @@ footer{padding:var(--pad);background:var(--warm);color:#fff}
 .home{position:relative;z-index:2}
 .menu{display:none}.on .menu{display:grid;align-content:start;gap:4px;position:fixed;inset:0;background:#fff;padding:92px var(--pad) 32px;font-size:38px;line-height:1.3;letter-spacing:-.045em;font-weight:700;overflow:auto}.on .menu a{justify-self:start}
 .sea .words{width:auto;right:var(--pad);bottom:auto;top:92px;gap:10px}.sea h1{font-size:clamp(44px,13.4vw,76px)}.sea h2{font-size:clamp(64px,20vw,110px)}
-.bubble,.bubble+.bubble{max-width:62vw}.otter{left:32%;top:68%;transform:scale(.4)}.otter+.otter{left:74%;top:72%;transform:scale(.32)}.room .otter,.room .otter+.otter{top:55%}.peek{width:84vw;margin-bottom:-5.1vw}
+.bubble,.bubble+.bubble{max-width:62vw}.sea{background-size:auto,944px 630px;background-position:0 0,10vw 0}.otter{left:32%;top:68%;transform:scale(.4)}.otter+.otter{left:74%;top:72%;transform:scale(.32)}.room .otter,.room .otter+.otter{top:55%}.peek{width:84vw;margin-bottom:-5.1vw}
 .one{display:flex;flex-direction:column;gap:20px;padding-top:88px}.one h1{align-self:start;font-size:clamp(64px,21vw,120px)}.products h1,.about h1,.lost h1,.quiet h1{font-size:clamp(54px,16vw,96px)}
 .room{position:relative;order:1;height:94vw;max-height:60svh;margin:0 calc(var(--pad)*-1)}.body{order:2}
 .quiet{height:330px}.quiet .peek{width:62vw;margin-bottom:-3.8vw}

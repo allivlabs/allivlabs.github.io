@@ -31,7 +31,7 @@ void main(){
   for(int i=0;i<2;i++){vec2 r=p-body[i].xy;vec2 q=r/body[i].zw;float e=length(q)-1.,px=e*body[i].z,near=exp(-max(px,0.)/(body[i].z*.34));float w=sin(px*.16-t*1.5+sin(atan(q.y,q.x)*3.+t*.4)*1.3);
     d+=normalize(r+.001)*w*near*6.;float gap=.5+.5*sin(atan(q.y,q.x)*5.+px*.03+float(i)*2.-t*.25);light+=near*gap*(smoothstep(.3,1.,w)*.075+w*.025);shade+=exp(-max(px,0.)/(body[i].z*.1))*.3;}
   for(int i=0;i<8;i++){vec2 r=p-drops[i].xy;float l=length(r),age=drops[i].z,ring=l-age*130.;float a=drops[i].w*exp(-ring*ring*.0006)*exp(-age*1.7)*sin(ring*.19)*smoothstep(0.,40.,l);d+=r/max(l,1.)*a*4.;light+=a*.05;}
-  vec2 u=((p+d-box*.5)/zoom+box*.5+vec2(t*3.,down))/vec2(1180.,787.);u=1.-abs(mod(u,2.)-1.);
+  vec2 a=vec2(box.x*.5,0.),u=((p+d-a)/zoom+a+vec2(t*3.,down))/vec2(1180.,787.);u=1.-abs(mod(u,2.)-1.);
   vec3 c=texture2D(pic,u).rgb;c+=light*vec3(1.,1.,.95);c*=1.-min(shade,.42)*vec3(1.,.55,.5);
   float g=dot(c,vec3(.3,.6,.1));c=mix(c,mix(vec3(.97,.63,.54),vec3(1.,.95,.86),smoothstep(.66,1.,g)),dusk*(.72+.2*v.y))+dusk*(1.-dusk)*vec3(.62,.02,.2);
   gl_FragColor=vec4(c,1.);
@@ -60,7 +60,7 @@ function film(root) {
       const a = one ? plan[o.name] : plan[o.name][n], b = one ? a : plan[o.name][n + 1], x = mix(a[0], b[0], k) * W, y = mix(a[1], b[1], k) * H + Math.sin(t * .9 + i * 1.7) * 5, s = mix(a[2], b[2], k) * unit, turn = mix(a[3], b[3], k) + Math.sin(t * .6 + i * 2.1) * 1.3
       o.el.style.left = o.el.style.top = 0; o.el.style.transform = `translate(${x}px,${y}px) rotate(${turn}deg) scale(${s / 600})`
       const pose = one ? 0 : Math.round(q - (i ? .04 : -.04)) // a pose changes at once, with a small squash, like stop motion; never two faces on top of each other
-      if (pose !== o.pose) {
+      if (pose !== o.pose && (o.pose === undefined || o.poses[pose].naturalWidth)) { // a pose that has not arrived yet waits
         o.poses.forEach((img, j) => img.style.opacity = j === pose ? 1 : 0)
         if (o.pose !== undefined && !calm.matches) o.poses[pose].animate([{ scale: '1.1 .86' }, { scale: '.95 1.06', offset: .45 }, { scale: '1' }], { duration: 420, easing: 'ease-out' })
         o.pose = pose
@@ -81,7 +81,9 @@ function film(root) {
   const drop = (e, power) => { const b = sea.getBoundingClientRect(); drops.push({ x: e.clientX - b.left, y: e.clientY - b.top, power, born: performance.now() }); drops = drops.slice(-8) }
   root.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - last[0], e.clientY - last[1]) > 46) { last = [e.clientX, e.clientY]; drop(e, .8) } }); root.addEventListener('pointerdown', e => drop(e, 1.7))
   addEventListener('scroll', wake, { passive: true }); document.addEventListener('visibilitychange', wake); calm.addEventListener('change', wake); new ResizeObserver(size).observe(sea)
-  const picture = new Image(); if (gl) { picture.src = sea.dataset.water; picture.decode().then(paint, () => {}) }
+  const rest = () => root.querySelectorAll('[data-src]').forEach(img => { img.src = img.dataset.src; img.decode().catch(() => {}) })
+  if (document.readyState === 'complete') rest(); else addEventListener('load', rest)
+  const picture = new Image(); if (gl) { picture.fetchPriority = 'high'; picture.src = sea.dataset.water; picture.decode().then(paint, () => {}) }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.remove(); at = null }); canvas.addEventListener('webglcontextrestored', paint)
   size()
 }

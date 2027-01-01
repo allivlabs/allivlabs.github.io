@@ -16,7 +16,7 @@ void main(){
   vec2 u=v*fit+shift,q=vec2(u.x*ratio,u.y);
   float body=smoothstep(.12,.85,texture2D(mask,u).r);
   vec2 d=wave(q);float light=0.;
-  for(int i=0;i<8;i++){vec2 r=q-drops[i].xy;float l=length(r),age=drops[i].z,ring=l-age*.2;float a=drops[i].w*exp(-ring*ring*900.)*exp(-age*1.5);d+=r/max(l,.001)*a*.011*smoothstep(.0,.05,l);light+=a*sin(ring*70.)*.1;}
+  for(int i=0;i<8;i++){vec2 r=q-drops[i].xy;float l=length(r),age=drops[i].z,ring=l-age*.17;float a=drops[i].w*exp(-ring*ring*420.)*exp(-age*1.7)*sin(ring*150.);d+=r/max(l,.001)*a*.0042*smoothstep(.0,.06,l);light+=a*.045*smoothstep(.0,.06,l);}
   vec2 c=vec2(.69,.5),f=vec2(sin(t*.7)*.0022,cos(t*.9)*.0038)*sway;float turn=sin(t*.5)*.007*sway;vec2 o=u-c;f+=vec2(-o.y/ratio,o.x*ratio)*turn;
   vec2 s=u+mix(d,f,body);
   for(int i=0;i<4;i++){vec2 e=(s-eyes[i].xy)*vec2(ratio,1.);float h=eyes[i].z,shut=i<2?lids.x:lids.y;if(h>0.&&abs(e.x)<h*.55&&abs(e.y)<h)s.y=eyes[i].y+e.y*mix(1.,1.+6.*(1.-abs(e.y)/h),shut);}

@@ -5,7 +5,7 @@ description: Use for any visible change to the ALLIV website - the home film, th
 
 # ALLIV 화면 작업
 
-`python src/build.py`가 모든 페이지를 만드는 정적 사이트다. `main`에 올리면 https://allivlabs.github.io/ 에 바로 공개되므로 사용자가 올리라고 할 때만 올린다. 저장소도 공개이니 비공개 저장소, 서버 주소, 키, 내부 사정을 적지 않는다.
+`python src/build.py`가 모든 페이지를 만드는 정적 사이트다. `main`에 올리면 https://allivlabs.org/ 과 https://allivlabs.github.io/ 에 바로 공개되므로 사용자가 올리라고 할 때만 올린다. 저장소도 공개이니 비공개 저장소, 서버 주소, 키, 내부 사정을 적지 않는다. GitHub Pages 설정에 도메인을 등록하지 않는다. `allivlabs.github.io`가 새 주소로 넘어가면 `connect/`의 로그인 설정이 깨질 수 있다. `allivlabs.org`는 Cloudflare Worker `alliv-home`이 같은 내용을 보여 준다.
 
 ## 정해진 것
 

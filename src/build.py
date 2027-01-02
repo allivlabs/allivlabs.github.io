@@ -21,7 +21,7 @@ def items(ps):
     if not ps:return '<ul class="items"><li><div><b>The first one is on its way.</b><p class="text" lang="ko">첫 제품을 준비하고 있습니다.</p></div></li></ul>'
     return '<ul class="items">'+''.join(f'<li><a href="{e(p["url"])}"><b>{e(p["name"])}</b><p class="text">{e(p["line"])}<br><span lang="ko">{e(p["ko"])}</span></p></a></li>' for p in ps)+'</ul>'
 def page(path,title,desc,body,foot=True,over=False):
-    url='https://allivlabs.github.io/'+(path+'/' if path and path!='404' else '')
+    url='https://allivlabs.org/'+(path+'/' if path and path!='404' else '')
     t=f'''<!doctype html>
 <html lang="en">
 <head>
@@ -31,7 +31,7 @@ def page(path,title,desc,body,foot=True,over=False):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="https://allivlabs.github.io/share.png">
+<meta property="og:image" content="https://allivlabs.org/share.png">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
